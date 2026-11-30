@@ -30,6 +30,11 @@ module "ocean-aks-np" {
   os_disk_type                             = "Managed"
   os_type                                  = "Linux"
   os_sku                                   = "Ubuntu"
+  dynamic_volume_size = {
+    base_size                              = 50
+    resource                               = "CPU"
+    size_per_resource_unit                 = 20
+  }
   kubernetes_version                       = "1.30"
   pod_subnet_ids                           = ["/subscriptions/123456-1234-1234-1234-123456789/resourceGroups/ExampleResourceGroup/providers/Microsoft.Network/virtualNetworks/ExampleVirtualNetwork/subnets/default"]
   vnet_subnet_ids                          = ["/subscriptions/123456-1234-1234-1234-123456789/resourceGroups/ExampleResourceGroup/providers/Microsoft.Network/virtualNetworks/ExampleVirtualNetwork/subnets/default"]
