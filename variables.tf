@@ -372,7 +372,7 @@ variable "dynamic_volume_size" {
     size_per_resource_unit = number
   })
   default     = null
-  description = "Dynamic volume size configuration for the Cluster"
+  description = "Set OS disk size dynamically based on VM vCPU count using baseSize + vCPU * sizePerResourceUnit. Requires osDiskType: Managed; use instead of osDiskSizeGB. The resolved OS disk size cannot exceed 2048 GB."
 }
 variable "linux_os_config" {
   type = object({
